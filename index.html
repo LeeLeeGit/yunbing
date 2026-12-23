@@ -121,17 +121,32 @@ function plus(x,y,c,k=1){
  }
  dot(x,y,3,c);ctx.globalAlpha=1;
 }
+// Window in the 1279 x 951 screenshot, pixel boundaries [236,258) x [197,219).
+// Display only. The same linear contrast stretch as the film, before the overlay.
+// For file://, browsers may prohibit canvas reads. The fallback holds the same RGB samples.
+let windowPixels;
+function samples(){
+ if(windowPixels)return windowPixels;
+ if(img.complete && img.naturalWidth===1279){
+  try {
+   const cv=document.createElement('canvas');cv.width=cv.height=22;
+   const c=cv.getContext('2d');c.drawImage(img,236,197,22,22,0,0,22,22);
+   windowPixels=c.getImageData(0,0,22,22).data.filter((_,i)=>i%4!==3);
+  }catch(e){ /* Offline copy */ }
+ }
+ return windowPixels || Uint8Array.from(atob('kML3j8H2j8H2j8H2kML3kML3kML3kML3kML3kML3kcP4kcP4kcP4kcP4kcP4kcP4kcP4kML3kML3kML3kML3kML3kML3kML3kML3kML3j8H2j8H2j8H2kML3kML3kML3kcP4kcP4kcP4kcP4kcP4kcP4kcP4kML3j8H2kML3kML3kML3kML3kML3kML3kML3j8H2j8H2kML2kcL3ksP4kcL3ksP4kcP4kcP4kcP4kcP4kcP4kcP4kML3kML3kML3kcP4kML3kML3kML3kML3kML3kML3j8H2kML3kcP4ksT5kcP4ksP4kcP4j8H2kcP4kcP4kcP4ksT5kcP4kcP4kcP4kcP4kcP4kcP4kcP4kcP4kcP4kML3kML3kML4kcP5ksT5kcP4kML3kML3kcL3ksP3ksP3kML1ksP3kcP4kcP4kcP4kcP4kcP4kcP4kcP4ksT5ksT5kcP4kML3kML3kML3kcP4lcj6lsn6l8n5lsb3lsb3k8P2ksL1ksL2kcP4kcP4kcP4kcP4kcP4kcP4kcP4kcP4kcP4kcP4kcP4k8P2mMb2oc79o9D/o9D/pNL/otL/odH+msr6lMT1k8T3ksT5ksT5ksT5ksT5ksT5ksT5ksT5kcP4ksT5ksT5ksT5mMf4rtr/qtX/ptH/ptH/pdH/odL+otL/odH/mMj5k8T2ksT5ksT5ksT5ksT5ksT5lMP5lcT6lcX4lcT5lcP6k8DzqtX8sNn/rNL/qtD/qtL/qdL/pdD/os//oND/m83+ksX3ksT3ksT5ksT5ksT5kcP4k8L4lcT6lcT6lcT5lML4k8Hxst3/sNj/rdP/q9H+qtH9qNL+ptH/os//ns7/nc7/lMf5k8b4ksT4ksT5k8X6ksT5lcT6lcP6lcT6lcT5lML4lcLyrtn/r9f/q9H/q9H8qND8p9D9pM//oM3/m8v8m83/lMf5ksT3k8X4ksT5ksT5k8X6lcT6lcT6lcT6lcT6lcP6l8T4rdj/rtf/rNT/rNP/qNH9p9D/pdD/oM3/msr7mMr8k8b4ksT3ksT3ksT3ksT4ksT5lMP5lcT6lcT6lsT7lsP8mcX6p9P/rtr/rtb/rtf/qNL/p9H/pdD/n8z+mcn6lcf5k8b4k8b4k8b4k8b4k8b4k8X6ksT3lMX4lcX4lcX4lcX4lcX4ns7+qtj/qtn/qNf/pdP/o9H/n8//mcn8lcX4lsb5lsb5lcb5lMf5k8b4lMb6k8X6k8b4lMX4lcX4lcX4lMT3lcX4l8f6ns7/odH/n8//n83/ncz/mcn8lsb5lcX4lsb5lsb5lsb5lcb5k8b4lMb6lMb7k8b4lMX4lcX4lcX4lMT3lMT3lcX5mMf7mcn8l8f5l8f6l8b6lcX4lcX4lsb5lsb5lsb5lsb5lsb5lMf5lMb6k8X6k8b4lcb5lsb5lsb5lcX4lcX4lcX4lsb5l8f5lsb4lsb4lsb4lcX4lsb5lsb5lcX4l8f6lsb5lsb5lsb5lMb6lMb7k8b4lcb5lsb5lsb5lsb5lsb5lsb5lsb5l8b7lsX7lsX7lsb6l8f6lsb5lsb5lsb5lcX4lsb5lsb5l8f6lsb6lcf8lsb5lcX4lcX4lcX4lsb5lsb5lsb5lsb5l8f6lsb5lsb5lcf5ksf5k8f5lMf5lMf5lMf5lsb5lsb5lsb5lsb5lsb5lsb5lcX4lcX4lsb5lsb5lsb5lsb5lsb5l8f6lsb5lsb5lcf5lMf5lMf5lMf5lMf5lMf5lsb5lsb5lsb5lsb5lsb5lsb5lcb5lcf5lMb5lcf5lcf5lcf5lcf5lcf5lcf5lcf5lcf5lMf5lMf5lMf5lMf5lMf5lsb5lsb5lsb5lsb5lsb5lsb5lcf5lMf5lMf5lMf5lMf5lMf5lMf5lMf5lMf5lMf5lMf5lMf5lMf5lMf5lMf5lsb5lsb5lsb5lsb5lsb5lsb5'),ch=>ch.charCodeAt(0));
+}
 function draw(d,fit){
  ctx.clearRect(0,0,1000,1000);ctx.save();
  dot(cx,cy,R,'#0d2135');ctx.clip();
  const offX=cx-(ref[0]+.5)*unit,offY=cy-(ref[1]+.5)*unit;
- if(img.complete && img.naturalWidth===1279){
-  ctx.imageSmoothingEnabled=false;
-  ctx.filter='contrast(275%) brightness(55%) saturate(65%)';
-  ctx.drawImage(img,236,197,22,22,offX+236*unit,offY+197*unit,22*unit,22*unit);
-  ctx.filter='none';
+ const raw=samples();
+ for(let j=0;j<22;j++)for(let i=0;i<22;i++){
+  const p=3*(j*22+i),r=raw[p],g=raw[p+1],b=raw[p+2];
+  ctx.fillStyle='rgb('+[4.1*r-2.275*255,1.45*r+2.12*g-2.235*255,1.25*r+1.33*g+1.1*b-2.47*255].map(Math.round).join(',')+')';
+  ctx.fillRect(Math.round(offX+(236+i)*unit),Math.round(offY+(197+j)*unit),unit,unit);
  }
- ctx.fillStyle='rgba(4,26,51,.25)';ctx.fillRect(0,0,1000,1000);
+ ctx.fillStyle='rgba(4,20,42,.19)';ctx.fillRect(0,0,1000,1000);
  for(let i=-10;i<=10;i++){
   let x=offX+(247+i)*unit,y=offY+(208+i)*unit;
   line(x,0,x,1000,'#eef7ff49',1.45);line(0,y,1000,y,'#eef7ff49',1.45);
