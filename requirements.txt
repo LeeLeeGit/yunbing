@@ -1,0 +1,7 @@
+numpy==1.26.4
+scipy==1.13.1
+skyfield==1.55
+jplephem==2.24
+sgp4==2.27
+Pillow==13.0.0
+ephem==4.2.1
